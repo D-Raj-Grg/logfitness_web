@@ -1,4 +1,4 @@
-import { MapPin, Phone, Smartphone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { BlurFade } from "@/components/magicui/blur-fade";
@@ -77,14 +77,14 @@ export function Contact() {
                 </p>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 pt-3 text-sm">
                   <a
-                    href={siteConfig.mobile.href}
+                    href={siteConfig.landline.href}
                     className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <Smartphone className="size-3.5" />
-                    {siteConfig.mobile.display}
+                    <Phone className="size-3.5" />
+                    {siteConfig.landline.display}
                   </a>
                   <a
-                    href={siteConfig.mobile.whatsappHref}
+                    href={siteConfig.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs tracking-label text-muted-foreground transition-colors hover:text-foreground"

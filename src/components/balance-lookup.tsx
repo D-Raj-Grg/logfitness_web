@@ -549,7 +549,7 @@ function FrontDeskLinks() {
       </Button>
       <Button asChild variant="ghost" size="sm">
         <a
-          href={siteConfig.mobile.whatsappHref}
+          href={siteConfig.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
         >

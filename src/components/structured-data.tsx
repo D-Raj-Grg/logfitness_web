@@ -39,7 +39,7 @@ export function StructuredData() {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        telephone: siteConfig.mobile.e164,
+        telephone: siteConfig.landline.e164,
         areaServed: "NP",
       },
     ],

@@ -88,18 +88,19 @@ export default function SupportPage() {
             {siteConfig.address.country}
           </a>
           <br />
-          Phone: <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
-          <br />
-          Mobile: <a href={siteConfig.mobile.href}>{siteConfig.mobile.display}</a>{" "}
+          Phone: <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>{" "}
           (
           <a
-            href={siteConfig.mobile.whatsappHref}
+            href={siteConfig.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
           >
             WhatsApp
           </a>
           )
+          <br />
+          Landline:{" "}
+          <a href={siteConfig.landline.href}>{siteConfig.landline.display}</a>
         </p>
         <p>
           Call us to check opening hours. See also our{" "}
