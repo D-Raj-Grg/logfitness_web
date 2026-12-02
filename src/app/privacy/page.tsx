@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   description:
     "How the LOG Fitness Member app and Lord of Gyms Fitness collect, use and protect your membership data, and how to ask us to access or delete it.",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    url: "/privacy",
+    title: "Privacy Policy · LOG Fitness Hetauda",
+    description:
+      "How the LOG Fitness Member app and Lord of Gyms Fitness collect, use and protect your membership data.",
+  },
 };
 
 const EFFECTIVE = "2026-11-09";

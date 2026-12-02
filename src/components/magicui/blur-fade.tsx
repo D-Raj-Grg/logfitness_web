@@ -1,78 +1,47 @@
-"use client";
-
-import { useRef } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  UseInViewOptions,
-  Variants,
-} from "motion/react";
-
-type MarginType = UseInViewOptions["margin"];
+import type { CSSProperties, ReactNode } from "react";
 
 interface BlurFadeProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
-  duration?: number;
+  /** Seconds before the fade starts. */
   delay?: number;
-  offset?: number;
-  direction?: "up" | "down" | "left" | "right";
+  /** Seconds the fade takes. */
+  duration?: number;
+  /**
+   * Wait until the block scrolls into view (revealed by <RevealOnScroll />).
+   * Without it the fade plays straight away on page load.
+   */
   inView?: boolean;
-  inViewMargin?: MarginType;
-  blur?: string;
+  /** Element to render, e.g. "li" inside a list. */
+  as?: "div" | "li";
 }
 
+/**
+ * Fade-and-unblur entrance, done in CSS (see `[data-blur-fade]` in
+ * globals.css) so it costs no JavaScript per block. Content is never hidden
+ * without JS, and reduced-motion users get it static.
+ */
 export function BlurFade({
   children,
   className,
-  variant,
-  duration = 0.4,
   delay = 0,
-  offset = 6,
-  direction = "down",
+  duration = 0.4,
   inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
+  as: Tag = "div",
 }: BlurFadeProps) {
-  const ref = useRef(null);
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
-  const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: {
-      [direction === "left" || direction === "right" ? "x" : "y"]:
-        direction === "right" || direction === "down" ? -offset : offset,
-      opacity: 0,
-      filter: `blur(${blur})`,
-    },
-    visible: {
-      [direction === "left" || direction === "right" ? "x" : "y"]: 0,
-      opacity: 1,
-      filter: `blur(0px)`,
-    },
-  };
-  const combinedVariants = variant || defaultVariants;
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <Tag
+      data-blur-fade={inView ? "view" : "load"}
+      className={className}
+      style={
+        {
+          "--bf-delay": `${0.04 + delay}s`,
+          "--bf-duration": `${duration}s`,
+        } as CSSProperties
+      }
+    >
+      {children}
+    </Tag>
   );
 }
+

@@ -10,6 +10,7 @@ import { Pricing } from "@/components/sections/pricing";
 import { Reviews } from "@/components/sections/reviews";
 import { Social } from "@/components/sections/social";
 import { Contact } from "@/components/sections/contact";
+import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
         <Reviews />
         <Social />
         <Contact />
+        <FAQ />
         <CTA />
       </main>
       <SiteFooter />

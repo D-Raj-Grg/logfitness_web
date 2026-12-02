@@ -1,4 +1,4 @@
-import { MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { BlurFade } from "@/components/magicui/blur-fade";
@@ -43,6 +43,10 @@ export function Contact() {
               <div className="relative z-10 space-y-2">
                 <p className="font-display text-3xl leading-none text-foreground sm:text-4xl">
                   {siteConfig.address.line}
+                </p>
+                <p className="flex items-center gap-1.5 text-sm text-foreground/90">
+                  <Clock className="size-3.5" />
+                  {siteConfig.hours.display} · {siteConfig.hours.closedDisplay}
                 </p>
                 <p className="text-sm text-muted-foreground">
                   {siteConfig.address.country} · Get directions

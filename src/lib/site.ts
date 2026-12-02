@@ -40,6 +40,15 @@ export const siteConfig = {
     display: "057-591985",
   },
 
+  // Opening hours. Days use schema.org names; times are 24h local (NPT).
+  hours: {
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "05:00",
+    closes: "21:15",
+    display: "Sun–Fri · 5:00 AM – 9:15 PM",
+    closedDisplay: "Saturday closed",
+  },
+
   address: {
     line: "Kapur Complex, Hetauda",
     city: "Hetauda",

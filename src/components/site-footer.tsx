@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { MapPin, Phone, Smartphone } from "lucide-react";
+import { Clock, MapPin, Phone, Smartphone } from "lucide-react";
 
 import { LogMark } from "@/components/log-mark";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import { siteConfig } from "@/lib/site";
 
 const exploreLinks = [
-  { label: "Programs", href: "#programs" },
-  { label: "Supplements", href: "#shop" },
-  { label: "Membership", href: "#membership" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Contact", href: "#contact" },
+  { label: "Programs", href: "/#programs" },
+  { label: "Supplements", href: "/#shop" },
+  { label: "Membership", href: "/#membership" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const brandKit = [
@@ -31,7 +31,7 @@ export function SiteFooter() {
               athletic streetwear identity from {siteConfig.address.city},
               Nepal.
             </p>
-            <p className="text-xs tracking-label text-muted-foreground/70">
+            <p className="text-xs tracking-label text-muted-foreground">
               {siteConfig.tagline}
             </p>
             <div className="flex gap-2 pt-1">
@@ -48,19 +48,19 @@ export function SiteFooter() {
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
               <Link
                 href="/review"
-                className="text-xs text-muted-foreground/70 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 Leave a Google review
               </Link>
               <Link
                 href="/privacy"
-                className="text-xs text-muted-foreground/70 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 Privacy
               </Link>
               <Link
                 href="/support"
-                className="text-xs text-muted-foreground/70 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 Support
               </Link>
@@ -70,7 +70,7 @@ export function SiteFooter() {
                   href={doc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-muted-foreground/70 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   {doc.label}
                 </a>
@@ -153,12 +153,20 @@ export function SiteFooter() {
                     {siteConfig.address.line}
                   </a>
                 </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <Clock className="mt-0.5 size-4 shrink-0" />
+                  <span>
+                    {siteConfig.hours.display}
+                    <br />
+                    {siteConfig.hours.closedDisplay}
+                  </span>
+                </li>
               </ul>
             </address>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()}
             {" "}Lord of Gyms &amp; Fitness (LOG). All rights reserved.
