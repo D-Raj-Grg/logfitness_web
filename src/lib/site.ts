@@ -23,20 +23,21 @@ export const siteConfig = {
   description:
     "Lord of Gyms & Fitness (LOG) — the premium gym at Kapur Complex, Hetauda, Nepal. Strength training, cardio, Zumba and dance classes under one roof, plus a retail bar of genuine protein and supplements.",
 
-  // Contact — the gym landline is the default number everywhere on the site.
-  // Hetauda's STD code is 057, so the local form is 057-591985.
-  phone: "057591985",
-  phoneE164: "+97757591985",
-  phoneHref: "tel:+97757591985",
-  phoneDisplay: "057-591985",
+  // Contact — the gym mobile is the default number everywhere on the site,
+  // and the WhatsApp line.
+  phone: "9768608444",
+  phoneE164: "+9779768608444",
+  phoneHref: "tel:+9779768608444",
+  phoneDisplay: "+977-9768608444",
+  whatsappHref: "https://wa.me/9779768608444",
 
-  // Mobile — secondary line, also on WhatsApp.
-  mobile: {
-    number: "9825254929",
-    e164: "+9779825254929",
-    href: "tel:+9779825254929",
-    display: "+977 98252 54929",
-    whatsappHref: "https://wa.me/9779825254929",
+  // Landline — secondary number. Hetauda's STD code is 057, so the local
+  // form is 057-591985.
+  landline: {
+    number: "057591985",
+    e164: "+97757591985",
+    href: "tel:+97757591985",
+    display: "057-591985",
   },
 
   address: {

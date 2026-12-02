@@ -129,17 +129,17 @@ export function SiteFooter() {
                     href={siteConfig.phoneHref}
                     className="flex items-start gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <Phone className="mt-0.5 size-4 shrink-0" />
+                    <Smartphone className="mt-0.5 size-4 shrink-0" />
                     {siteConfig.phoneDisplay}
                   </a>
                 </li>
                 <li>
                   <a
-                    href={siteConfig.mobile.href}
+                    href={siteConfig.landline.href}
                     className="flex items-start gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <Smartphone className="mt-0.5 size-4 shrink-0" />
-                    {siteConfig.mobile.display}
+                    <Phone className="mt-0.5 size-4 shrink-0" />
+                    {siteConfig.landline.display}
                   </a>
                 </li>
                 <li>

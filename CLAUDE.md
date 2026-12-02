@@ -122,8 +122,8 @@ Brand tokens live in `:root` in `globals.css` and are exposed to Tailwind via
 - Run `npm run lint` and `npm run build` before committing; keep lint clean.
 - **Contact details** (phone, address, Instagram/TikTok) live in `src/lib/site.ts`
   — update them there, not inline. Current: Kapur Complex, Hetauda ·
-  `@logfitnesshtd` · landline **057-591985** (the default number shown
-  everywhere) · mobile/WhatsApp +977 98252 54929 (secondary).
+  `@logfitnesshtd` · mobile/WhatsApp **+977-9768608444** (the default number
+  shown everywhere) · landline 057-591985 (secondary).
 - **Prices** (membership tiers, registration fees, personal training) live in
   `src/lib/pricing.ts` and feed both the Pricing section
   (`src/components/sections/pricing.tsx`) and the JSON-LD offer catalog.

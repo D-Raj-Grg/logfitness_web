@@ -251,7 +251,7 @@ export function ReviewComposer() {
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button asChild variant="outline" size="sm">
                   <a
-                    href={siteConfig.mobile.whatsappHref}
+                    href={siteConfig.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

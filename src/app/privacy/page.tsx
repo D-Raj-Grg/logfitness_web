@@ -143,10 +143,11 @@ export default function PrivacyPage() {
           {siteConfig.address.line}, {siteConfig.address.region},{" "}
           {siteConfig.address.country}
           <br />
-          Phone: <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
+          Phone / WhatsApp:{" "}
+          <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
           <br />
-          Mobile / WhatsApp:{" "}
-          <a href={siteConfig.mobile.href}>{siteConfig.mobile.display}</a>
+          Landline:{" "}
+          <a href={siteConfig.landline.href}>{siteConfig.landline.display}</a>
         </p>
         <p>
           Need help using the app? See the{" "}
