@@ -32,13 +32,17 @@ export function Membership() {
 
             <ul className="mt-10 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {perks.map((perk, i) => (
-                <BlurFade key={perk} delay={0.1 + i * 0.06} inView>
-                  <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                <BlurFade
+                  key={perk}
+                  as="li"
+                  delay={0.1 + i * 0.06}
+                  inView
+                  className="flex items-start gap-3 text-sm text-muted-foreground"
+                >
                     <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
                       <Check className="size-3" />
                     </span>
                     {perk}
-                  </li>
                 </BlurFade>
               ))}
             </ul>

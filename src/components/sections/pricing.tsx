@@ -27,13 +27,13 @@ function PlanTable({ caption, plans }: { caption: string; plans: Plan[] }) {
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="text-left text-[11px] tracking-label text-muted-foreground">
-          <th scope="col" className="px-4 py-3 font-normal sm:px-6">
+          <th scope="col" className="px-2.5 py-3 min-[380px]:px-4 font-normal sm:px-6">
             Term
           </th>
-          <th scope="col" className="px-4 py-3 font-normal sm:px-6">
+          <th scope="col" className="px-2.5 py-3 min-[380px]:px-4 font-normal sm:px-6">
             Total
           </th>
-          <th scope="col" className="px-4 py-3 text-right font-normal sm:px-6">
+          <th scope="col" className="px-2.5 py-3 min-[380px]:px-4 text-right font-normal sm:px-6">
             Effective
           </th>
         </tr>
@@ -50,7 +50,7 @@ function PlanTable({ caption, plans }: { caption: string; plans: Plan[] }) {
             <th
               scope="row"
               className={cn(
-                "px-4 py-4 text-left font-medium sm:px-6",
+                "px-2.5 py-4 min-[380px]:px-4 text-left font-medium sm:px-6",
                 plan.best ? "text-background" : "text-foreground"
               )}
             >
@@ -61,13 +61,13 @@ function PlanTable({ caption, plans }: { caption: string; plans: Plan[] }) {
                 </span>
               ) : null}
             </th>
-            <td className="px-4 py-4 align-top sm:px-6">
+            <td className="px-2.5 py-4 min-[380px]:px-4 align-top sm:px-6">
               <span className="whitespace-nowrap font-mono text-sm sm:text-base">{formatPrice(plan.total)}</span>
               {plan.original ? (
                 <span
                   className={cn(
                     "mt-0.5 block whitespace-nowrap text-xs line-through",
-                    plan.best ? "text-background/60" : "text-muted-foreground/70"
+                    plan.best ? "text-background/75" : "text-muted-foreground"
                   )}
                 >
                   <span className="sr-only">Was </span>
@@ -85,7 +85,7 @@ function PlanTable({ caption, plans }: { caption: string; plans: Plan[] }) {
                 </span>
               ) : null}
             </td>
-            <td className="px-4 py-4 text-right align-top sm:px-6">
+            <td className="px-2.5 py-4 min-[380px]:px-4 text-right align-top sm:px-6">
               {plan.save ? (
                 <>
                   <Badge

@@ -18,6 +18,13 @@ function offer(name: string, price: number) {
   };
 }
 
+const allPrices = membershipTiers.flatMap((tier) => [
+  ...(tier.dailyPass ? [tier.dailyPass] : []),
+  ...tier.plans.map((plan) => plan.total),
+]);
+const priceFloor = Math.min(...allPrices);
+const priceCeiling = Math.max(...allPrices);
+
 export function StructuredData() {
   const gym = {
     "@context": "https://schema.org",
@@ -53,7 +60,22 @@ export function StructuredData() {
       postalCode: siteConfig.address.postalCode,
       addressCountry: "NP",
     },
-    sameAs: [siteConfig.instagram.href, siteConfig.tiktok.href],
+    hasMap: siteConfig.address.mapsHref,
+    areaServed: { "@type": "City", name: siteConfig.address.city },
+    priceRange: `${currency.code} ${priceFloor}–${priceCeiling}`,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: siteConfig.hours.days,
+        opens: siteConfig.hours.opens,
+        closes: siteConfig.hours.closes,
+      },
+    ],
+    sameAs: [
+      siteConfig.instagram.href,
+      siteConfig.tiktok.href,
+      siteConfig.google.listingHref,
+    ],
     hasOfferCatalog: [
       {
         "@type": "OfferCatalog",

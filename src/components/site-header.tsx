@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
@@ -20,6 +20,7 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Lock body scroll while the mobile menu is open.
   useEffect(() => {
@@ -29,22 +30,39 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // Close on Escape or a tap outside the header.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
+    <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-md sm:backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link
           href="#top"
           className="flex items-center gap-3"
-          aria-label="LOG — home"
+          aria-label="LOG, Lord of Gyms — home"
           onClick={() => setOpen(false)}
         >
           <LogMark className="h-5 w-auto" />
-          <span className="hidden text-sm tracking-label text-muted-foreground sm:inline">
+          <span className="hidden text-sm tracking-label text-muted-foreground sm:inline md:hidden lg:inline">
             Lord of Gyms
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex lg:gap-8">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -85,6 +103,7 @@ export function SiteHeader() {
       {/* Mobile nav panel */}
       <div
         id="mobile-nav"
+        inert={!open}
         className={cn(
           "overflow-hidden border-t border-border/60 bg-background/95 backdrop-blur-xl md:hidden",
           open ? "max-h-96" : "max-h-0 border-t-0",

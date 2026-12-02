@@ -134,7 +134,7 @@ function ReviewCard({
   return (
     <figure
       className={cn(
-        "flex w-[19rem] shrink-0 flex-col justify-between gap-5 rounded-xl border border-border/60 bg-card/60 p-6 transition-colors hover:border-border hover:bg-card sm:w-[22rem]",
+        "flex w-[min(19rem,calc(100vw-3rem))] shrink-0 flex-col justify-between gap-5 rounded-xl border border-border/60 bg-card/60 p-6 transition-colors hover:border-border hover:bg-card sm:w-[22rem]",
         className
       )}
     >
@@ -161,7 +161,7 @@ function ReviewCard({
 
 function Stars({ value }: { value: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${value} out of 5 stars`}>
+    <div className="flex gap-0.5" role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}

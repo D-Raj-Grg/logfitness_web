@@ -14,10 +14,10 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-border/60"
+      className="relative flex min-h-[92svh] items-center overflow-hidden border-b border-border/60"
     >
       <AnimatedGridPattern
-        numSquares={36}
+        numSquares={24}
         maxOpacity={0.08}
         duration={3}
         className={cn(
@@ -29,7 +29,7 @@ export function Hero() {
       {/* Spotlight glow — a monochrome ground light, not a brand colour */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 -z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/[0.06] blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/3 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/[0.06] blur-[80px] sm:h-[520px] sm:w-[520px] sm:blur-[120px]"
       />
 
       {/* Giant plates racked at the edges */}
@@ -48,36 +48,36 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-24 sm:px-8">
         <div className="flex flex-col items-center text-center">
-          <BlurFade delay={0.1} inView>
+          <div>
             <div className="group mb-8 flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-4 py-1.5">
               <MapPin className="size-3.5 text-muted-foreground" />
               <AnimatedShinyText className="text-xs tracking-label">
                 Kapur Complex, Hetauda — Nepal
               </AnimatedShinyText>
             </div>
-          </BlurFade>
+          </div>
 
-          <BlurFade delay={0.2} inView>
+          <div>
             <LogMark className="mx-auto mb-8 h-20 w-auto sm:h-28 md:h-32" />
-          </BlurFade>
+          </div>
 
-          <BlurFade delay={0.3} inView>
+          <div>
             <h1 className="font-display text-4xl leading-[0.95] text-foreground sm:text-6xl md:text-7xl">
               The gym that
               <br />
               trains it all
             </h1>
-          </BlurFade>
+          </div>
 
-          <BlurFade delay={0.45} inView>
+          <div>
             <p className="mx-auto mt-7 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
               Strength, cardio, Zumba and dance under one roof — plus a full
               retail bar of genuine protein and supplements. Lord of Gyms &amp;
               Fitness is Hetauda&apos;s premium fitness destination.
             </p>
-          </BlurFade>
+          </div>
 
-          <BlurFade delay={0.6} inView>
+          <BlurFade delay={0.1}>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
               <Link href="#membership">
                 <ShimmerButton className="tracking-label text-xs font-medium">
@@ -94,12 +94,12 @@ export function Hero() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={0.75} inView>
+          <BlurFade delay={0.2}>
             <ul className="mt-14 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               {disciplines.map((d) => (
                 <li
                   key={d}
-                  className="text-xs tracking-label text-muted-foreground/60"
+                  className="text-xs tracking-label text-muted-foreground"
                 >
                   {d}
                 </li>

@@ -6,22 +6,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteConfig.url,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-02"),
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${siteConfig.url}/review`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${siteConfig.url}/balance`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    // /balance and /review are noindex — keep them out of the sitemap so the
+    // two signals don't contradict each other.
     {
       url: `${siteConfig.url}/privacy`,
       lastModified: new Date("2026-11-09"),

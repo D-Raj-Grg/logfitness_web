@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   description:
     "Help with the LOG Fitness Member app: signing in, forgotten or locked PIN, QR check-in, renewals and account deletion.",
   alternates: { canonical: "/support" },
+  openGraph: {
+    url: "/support",
+    title: "Support · LOG Fitness Hetauda",
+    description:
+      "Help with the LOG Fitness Member app: signing in, forgotten or locked PIN, QR check-in, renewals and account deletion.",
+  },
 };
 
 export default function SupportPage() {
@@ -103,7 +109,8 @@ export default function SupportPage() {
           <a href={siteConfig.landline.href}>{siteConfig.landline.display}</a>
         </p>
         <p>
-          Call us to check opening hours. See also our{" "}
+          Open {siteConfig.hours.display}; {siteConfig.hours.closedDisplay}.
+          See also our{" "}
           <Link href="/privacy">Privacy Policy</Link>.
         </p>
       </LegalSection>

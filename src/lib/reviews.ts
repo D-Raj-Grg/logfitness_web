@@ -21,118 +21,51 @@ export type Testimonial = {
   context?: string;
 };
 
-export const testimonials: Testimonial[] = [];
-
-/**
- * SAMPLE REVIEWS - NOT REAL PEOPLE.
- *
- * These exist so the reviews marquee can be designed and reviewed before the
- * real ones are collected. The names and words are invented. Do not present
- * them to prospective members as genuine: set SHOW_SAMPLE_REVIEWS to false
- * (or just fill in `testimonials` above, which takes priority) before the
- * site goes live.
- */
-export const sampleTestimonials: Testimonial[] = [
+export const testimonials: Testimonial[] = [
   {
     quote:
-      "Hetauda ko best gym. Trainer dai haru ekdam helpful chan ani form pani milaidinuhunchha. Six months bhayo, result dekhinchha.",
-    author: "Sujan Shrestha",
+      "Best gym in Hetauda! 💪 Very friendly staff, polite behaviour, and a welcoming environment. Highly recommended! ❤️",
+    author: "tarkeshwar raj",
     rating: 5,
   },
   {
     quote:
-      "Zumba class ma ekdam maja aauchha. Instructor didi le pura room nai nachaunu hunchha. Ladies ko lagi safe ra comfortable environment cha.",
-    author: "Anisha Tamang",
+      "Awesome A+++ Friendly Staff Good behaviour. They maintained Hygiene and Good environment.",
+    author: "Tarkeshwar Raj (Taru)",
     rating: 5,
   },
   {
     quote:
-      "Equipment sabai naya ra ramro condition ma cha. Peak time ma pani rack khali painchha. Value for money ekdam ramro.",
-    author: "Bikash Thapa",
+      "Best gym in town no doubt. Staff Ani trainer haru so good and friendly. So aesthetic",
+    author: "Basu Dev Adhikari",
+    rating: 5,
+  },
+  {
+    quote: "good equipments and good service and management!",
+    author: "Shirish Maharjan",
     rating: 5,
   },
   {
     quote:
-      "Safa ra sarai ramro gym. Changing room daily clean hunchha, which matters a lot. Staff haru pani polite chan.",
-    author: "Prakriti Lamichhane",
+      "Love the features of gym. Best aesthetic gym in town. Love the service and this gym have certified trainer.",
+    author: "Subash Theeng",
     rating: 5,
   },
   {
     quote:
-      "Bihana 5 baje khulchha, so office janu bhanda aghi workout sakinchha. Yo nai mero lagi sabai bhanda thulo kura ho.",
-    author: "Rojan Gurung",
+      "Best gym in hetauda, perfect place to stress out. Advance new equipment .",
+    author: "Sandesh Rupakheti",
     rating: 5,
   },
   {
-    quote:
-      "Dance class ekdam majja. Slot chittai bharinchha though, arko batch thapidiye hunthyo. Baki sabai ramro.",
-    author: "Sabina Karki",
-    rating: 4,
-  },
-  {
-    quote:
-      "Supplement ko lagi ahile Kathmandu dhaunu pardaina. Genuine product painchha reception mai, ani staff le k chahinchha bhanera thik salla dinchan.",
-    author: "Nabin Adhikari",
-    rating: 5,
-  },
-  {
-    quote:
-      "First time gym join gareko, tara kasaile judge gardaina. Trainer haru le beginner lai ramrari sikaunuhunchha. Aayera josh aauchha.",
-    author: "Manisha Poudel",
-    rating: 5,
-  },
-  {
-    quote:
-      "Machines, free weights, cardio, sabai ek thau ma. Annual plan ma char mahina free painchha so ekdam sasto parchha.",
-    author: "Sandesh Bhattarai",
-    rating: 5,
-  },
-  {
-    quote:
-      "Music ramro, crowd ramro, pasina ramrari bagchha. Ahile ta yo mero daily routine nai bhaisakyo.",
-    author: "Rita Magar",
-    rating: 5,
-  },
-  {
-    quote:
-      "Personal training liyeko chu ani plan tyahi anusar banaidinu bhayo. Progress clear cha. Mehnat garne thau ho yo.",
-    author: "Aayush Pandey",
-    rating: 5,
-  },
-  {
-    quote:
-      "Kapur Complex mai cha so location pani convenient. Evening ma classes hunchha, office pachi janna milchha.",
-    author: "Sneha Rai",
-    rating: 5,
-  },
-  {
-    quote:
-      "Overall ramro gym. Bela bela evening ma bhid hunchha, tara equipment ra safai ko lagi chai complaint chaina.",
-    author: "Dipesh Chaudhary",
-    rating: 4,
-  },
-  {
-    quote:
-      "Namaste. LOG join garera dherai khusi chu. Weight loss journey ma trainer didi le dherai support garnu bhayo. Dhanyabad LOG team.",
-    author: "Kritika Basnet",
+    quote: "Love the gym! Staff and trainer are so helpful and best service",
+    author: "Rohan Chaudhary",
     rating: 5,
   },
 ];
 
-/**
- * Whether to fall back to the sample reviews above when `testimonials` is
- * empty. Turn this off before launch so the site never shows invented people
- * as real members.
- */
-export const SHOW_SAMPLE_REVIEWS = true;
-
-/** The reviews the site actually renders. Real ones always win. */
-export const displayedTestimonials: Testimonial[] =
-  testimonials.length > 0
-    ? testimonials
-    : SHOW_SAMPLE_REVIEWS
-      ? sampleTestimonials
-      : [];
+/** The reviews the site actually renders. */
+export const displayedTestimonials: Testimonial[] = testimonials;
 
 /**
  * Headline numbers from the Google listing. Refresh these when the listing
@@ -146,9 +79,9 @@ export const googleRating: {
   checked: string;
 } = {
   score: 5.0,
-  count: 2,
+  count: 10,
   /** Last time the two numbers above were checked against the listing. */
-  checked: "2026-09",
+  checked: "2026-12",
 };
 
 /**
