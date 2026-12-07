@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const perks = [
-  "Gym, Gym + Cardio, Dance / Zumba or Dance + Gym",
+  "Gym, Gym + Cardio, Dance / Zumba or Gym + Dance + Zumba",
   "Dance & Zumba classes — on their own or with gym",
   "Member pricing on protein & supplements",
   "Guidance from trainers on the floor",
