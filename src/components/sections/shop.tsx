@@ -4,21 +4,14 @@ import { SectionHeading } from "@/components/section-heading";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Marquee } from "@/components/magicui/marquee";
 import { SupplementTub } from "@/components/illustrations";
+import { shopProducts } from "@/lib/app-content";
 
 type Product = {
   name: string;
   detail: string;
 };
 
-const products: Product[] = [
-  { name: "Whey Protein", detail: "Lean muscle · recovery" },
-  { name: "Mass Gainer", detail: "Clean bulking calories" },
-  { name: "Creatine", detail: "Strength · power output" },
-  { name: "Pre-Workout", detail: "Energy · focus · pump" },
-  { name: "BCAA / EAA", detail: "Recovery · endurance" },
-  { name: "Shakers & Bottles", detail: "Carry the mark" },
-  { name: "LOG Apparel", detail: "Wear it louder" },
-];
+const products: Product[] = shopProducts;
 
 const perks = [
   { icon: ShieldCheck, label: "100% genuine, sealed products" },
