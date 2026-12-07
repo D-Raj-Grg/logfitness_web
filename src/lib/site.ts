@@ -55,8 +55,10 @@ export const siteConfig = {
     region: "Bagmati Province",
     postalCode: "44107",
     country: "Nepal",
+    // Directions to the LOG Fitness Google listing (same place as
+    // google.placeId below), not a generic street search.
     mapsHref:
-      "https://www.google.com/maps/search/?api=1&query=Kapur+Complex+Hetauda+Nepal",
+      "https://www.google.com/maps/dir/?api=1&destination=LOG+Fitness+-+Lord+of+Gyms+%26+Fitness%2C+Hetauda&destination_place_id=ChIJR3tEBsdJ6zkR-uCQ7lDT2v0",
   },
 
   // Google Business Profile — powers the "leave a review" flow.
