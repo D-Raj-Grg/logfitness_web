@@ -74,10 +74,10 @@ export const membershipTiers: MembershipTier[] = [
       { term: "1 Month", total: 3000 },
       {
         term: "3 Months",
-        total: 7650,
+        total: 7920,
         original: 9000,
-        perMonth: 2550,
-        save: "15% off",
+        perMonth: 2640,
+        save: "12% off",
       },
       {
         term: "6 Months",
@@ -93,6 +93,66 @@ export const membershipTiers: MembershipTier[] = [
         perMonth: 2100,
         save: "30% off",
         best: true,
+      },
+    ],
+  },
+  {
+    id: "dance",
+    name: "Dance / Zumba",
+    summary:
+      "Move. Sweat. Have fun. Group dance and Zumba classes, every level welcome.",
+    plans: [
+      { term: "1 Month", total: 2000 },
+      {
+        term: "3 Months",
+        total: 5280,
+        original: 6000,
+        perMonth: 1760,
+        save: "12% off",
+      },
+      {
+        term: "6 Months",
+        total: 9600,
+        original: 12000,
+        perMonth: 1600,
+        save: "20% off",
+      },
+      {
+        term: "12 Months",
+        total: 16800,
+        original: 24000,
+        perMonth: 1400,
+        save: "30% off",
+      },
+    ],
+  },
+  {
+    id: "dance-gym",
+    name: "Dance + Gym",
+    summary:
+      "The combo. Dance and Zumba classes plus full access to the strength floor.",
+    plans: [
+      { term: "1 Month", total: 3800 },
+      {
+        term: "3 Months",
+        total: 10032,
+        original: 11400,
+        perMonth: 3344,
+        save: "12% off",
+      },
+      {
+        term: "6 Months",
+        total: 18240,
+        original: 22800,
+        perMonth: 3040,
+        save: "20% off",
+      },
+      {
+        term: "12 Months",
+        total: 31920,
+        original: 45600,
+        perMonth: 2660,
+        save: "30% off",
       },
     ],
   },
