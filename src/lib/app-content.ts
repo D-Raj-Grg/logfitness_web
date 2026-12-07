@@ -72,7 +72,7 @@ const pricingFootnote = "All prices in NPR";
 const ne = {
   gym: {
     name: "LOG — लर्ड अफ जिम्स एण्ड फिटनेस",
-    tagline: "कडा अभ्यास गर्नुहोस्। अझ गर्वले लगाउनुहोस्।",
+    tagline: "कडा मेहनत गर्नुहोस्। अझ बुलन्द अन्दाजमा लगाउनुहोस्।",
     address: "कपुर कम्प्लेक्स, चौथो तल्ला, हेटौँडा",
     hoursDisplay: "आइतबार–शुक्रबार · बिहान ५:०० – राति ९:१५",
     closedDisplay: "शनिबार बन्द",
@@ -157,7 +157,7 @@ const ne = {
     },
     dance: {
       name: "डान्स",
-      body: "सबै तहका लागि कोरियोग्राफ गरिएका सेसन। सिक्नुहोस्, पसिना बगाउनुहोस् र नाच्नुहोस् — सुरुआती स्टेपदेखि पूर्ण कोरियोग्राफीसम्म।",
+      body: "सबै तहका लागि कोरियोग्राफ गरिएका सेसन। सिक्नुहोस्, पसिना बगाउनुहोस् र नाच्नुहोस् — सुरुवाती रुटिनदेखि पूर्ण कोरियोग्राफीसम्म।",
     },
   } as Record<string, { name: string; body: string }>,
 
@@ -165,14 +165,14 @@ const ne = {
   shop: {
     "Whey Protein": { name: "व्हे प्रोटिन", note: "लीन मांसपेशी · रिकभरी" },
     "Mass Gainer": { name: "मास गेनर", note: "तौल बढाउन स्वस्थ क्यालोरी" },
-    Creatine: { name: "क्रिएटिन", note: "शक्ति · पावर" },
+    Creatine: { name: "क्रिएटिन", note: "शक्ति · विस्फोटक क्षमता" },
     "Pre-Workout": { name: "प्रि-वर्कआउट", note: "ऊर्जा · एकाग्रता · पम्प" },
     "BCAA / EAA": { name: "BCAA / EAA", note: "रिकभरी · सहनशक्ति" },
     "Shakers & Bottles": {
       name: "शेकर र बोतल",
       note: "LOG को छाप सधैँ साथमा",
     },
-    "LOG Apparel": { name: "LOG पोसाक", note: "अझ गर्वले लगाउनुहोस्" },
+    "LOG Apparel": { name: "LOG पोसाक", note: "अझ बुलन्द अन्दाजमा लगाउनुहोस्" },
   } as Record<string, { name: string; note: string }>,
 };
 
@@ -287,6 +287,14 @@ const DAY_INDEX: Record<string, number> = {
   Saturday: 6,
 };
 
+/** "Sunday" → 0 … "Saturday" → 6; throws on anything else. */
+function dayIndex(day: string): number {
+  const i = DAY_INDEX[day];
+  if (i === undefined) throw new Error(`Unknown day name "${day}"`);
+  return i;
+}
+
+// Plan.note and MembershipTier.dailyPass are intentionally not exported to the app.
 function plan(p: Plan): FeedPlan {
   const months = monthsFromTerm(p.term);
   const out: FeedPlan = {
@@ -333,7 +341,7 @@ export function buildAppFeed(): Feed {
       address: l(siteConfig.address.line, ne.gym.address),
       mapsHref: siteConfig.address.mapsHref,
       hours: {
-        days: siteConfig.hours.days.map((d) => DAY_INDEX[d]),
+        days: siteConfig.hours.days.map(dayIndex),
         opens: siteConfig.hours.opens,
         closes: siteConfig.hours.closes,
         display: l(siteConfig.hours.display, ne.gym.hoursDisplay),
@@ -373,9 +381,13 @@ export function buildAppFeed(): Feed {
   };
 }
 
+/** Brand/product tokens that are legitimately written the same in Nepali. */
+const SAME_IN_BOTH = new Set(["BCAA / EAA"]);
+
 /**
- * Walks the feed and throws on any `{ en, ne }` pair whose Nepali is missing
- * or blank. Called by the route at build time, so a gap fails the deploy.
+ * Walks the feed and throws on any `{ en, ne }` pair whose Nepali is missing,
+ * blank, contains ASCII digits, or is just the English copied over.
+ * Called by the route at build time, so a gap fails the deploy.
  */
 export function assertBilingual(value: unknown, path = "$"): void {
   if (Array.isArray(value)) {
@@ -387,6 +399,12 @@ export function assertBilingual(value: unknown, path = "$"): void {
   if (typeof obj.en === "string") {
     if (typeof obj.ne !== "string" || obj.ne.trim() === "") {
       throw new Error(`Missing Nepali at ${path}`);
+    }
+    if (/[0-9]/.test(obj.ne)) {
+      throw new Error(`ASCII digits in Nepali at ${path} (use Devanagari)`);
+    }
+    if (obj.ne === obj.en && !SAME_IN_BOTH.has(obj.en)) {
+      throw new Error(`Untranslated Nepali (same as English) at ${path}`);
     }
     return;
   }
