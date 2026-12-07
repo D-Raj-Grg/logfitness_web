@@ -10,8 +10,8 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const perks = [
-  "Gym Only or Gym + Cardio — pick your floor",
-  "Group classes — Zumba & dance included",
+  "Gym, Gym + Cardio, Dance / Zumba or Dance + Gym",
+  "Dance & Zumba classes — on their own or with gym",
   "Member pricing on protein & supplements",
   "Guidance from trainers on the floor",
   "Monthly, 3-month, 6-month & annual plans",
@@ -27,7 +27,7 @@ export function Membership() {
             <SectionHeading
               eyebrow="Membership"
               title="Pick a plan, own the floor"
-              description="Two simple tiers, no hidden extras. Start with a month, and the longer you commit the less you pay — up to 30% off on the annual plan. Walk in for a tour or call to get started today."
+              description="Four simple plans, no hidden extras. Start with a month, and the longer you commit the less you pay — up to 30% off on the annual plan. Walk in for a tour or call to get started today."
             />
 
             <ul className="mt-10 grid gap-x-6 gap-y-3 sm:grid-cols-2">

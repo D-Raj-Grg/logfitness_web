@@ -54,7 +54,7 @@ export function StructuredData() {
     logo: `${siteConfig.url}/icon.svg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Kapur Complex",
+      streetAddress: "Kapur Complex, 4th Floor",
       addressLocality: siteConfig.address.city,
       addressRegion: siteConfig.address.region,
       postalCode: siteConfig.address.postalCode,

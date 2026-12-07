@@ -50,7 +50,7 @@ export const siteConfig = {
   },
 
   address: {
-    line: "Kapur Complex, Hetauda",
+    line: "Kapur Complex, 4th Floor, Hetauda",
     city: "Hetauda",
     region: "Bagmati Province",
     postalCode: "44107",

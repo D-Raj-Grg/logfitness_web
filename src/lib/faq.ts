@@ -32,7 +32,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much is a gym membership at LOG Hetauda?",
-    a: `Gym only is ${formatPrice(monthly("gym"))} a month and Gym + Cardio is ${formatPrice(monthly("gym-cardio"))} a month. Longer plans cost less per month — up to 30% off on 12 months (${formatPrice(annual("gym"))} for Gym, ${formatPrice(annual("gym-cardio"))} for Gym + Cardio). New members pay a one-time ${fees.map((f) => `${f.label.toLowerCase()} of ${f.amount}`).join(" and ")}.`,
+    a: `Gym only is ${formatPrice(monthly("gym"))} a month and Gym + Cardio is ${formatPrice(monthly("gym-cardio"))} a month. Dance / Zumba is ${formatPrice(monthly("dance"))} a month, and the Dance + Gym combo is ${formatPrice(monthly("dance-gym"))} a month. Longer plans cost less per month — up to 30% off on 12 months (${formatPrice(annual("gym"))} for Gym, ${formatPrice(annual("gym-cardio"))} for Gym + Cardio). New members pay a one-time ${fees.map((f) => `${f.label.toLowerCase()} of ${f.amount}`).join(" and ")}.`,
   },
   {
     q: "What can I train at LOG?",
