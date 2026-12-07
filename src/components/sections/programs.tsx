@@ -2,39 +2,16 @@ import { SectionHeading } from "@/components/section-heading";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { DotPattern } from "@/components/magicui/dot-pattern";
 import { ProgramEmblem, type EmblemKind } from "@/components/illustrations";
+import { programs as programCopy } from "@/lib/app-content";
 import { cn } from "@/lib/utils";
 
-const programs: {
-  kind: EmblemKind;
-  no: string;
-  name: string;
-  body: string;
-}[] = [
-  {
-    kind: "strength",
-    no: "01",
-    name: "Strength",
-    body: "Free weights, plate-loaded machines and power racks — a full floor built for real, functional strength, from first session to new PR.",
-  },
-  {
-    kind: "cardio",
-    no: "02",
-    name: "Cardio",
-    body: "Treadmills, bikes and a dedicated conditioning zone to build your engine, burn fat and keep the heart strong.",
-  },
-  {
-    kind: "zumba",
-    no: "03",
-    name: "Zumba",
-    body: "High-energy, Latin-inspired dance fitness. The most fun you'll have doing cardio — led by instructors who keep the room moving.",
-  },
-  {
-    kind: "dance",
-    no: "04",
-    name: "Dance",
-    body: "Choreographed sessions for every level. Learn, sweat and move — from beginner routines to full choreography.",
-  },
-];
+const programs: { kind: EmblemKind; no: string; name: string; body: string }[] =
+  programCopy.map((p, i) => ({
+    kind: p.id,
+    no: String(i + 1).padStart(2, "0"),
+    name: p.name,
+    body: p.body,
+  }));
 
 export function Programs() {
   return (
