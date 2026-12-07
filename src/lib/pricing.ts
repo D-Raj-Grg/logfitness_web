@@ -128,7 +128,7 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     id: "dance-gym",
-    name: "Dance + Gym",
+    name: "Gym + Dance + Zumba",
     summary:
       "The combo. Dance and Zumba classes plus full access to the strength floor.",
     plans: [

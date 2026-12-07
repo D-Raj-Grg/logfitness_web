@@ -25,13 +25,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Best gym in Hetauda! 💪 Very friendly staff, polite behaviour, and a welcoming environment. Highly recommended! ❤️",
-    author: "tarkeshwar raj",
-    rating: 5,
-  },
-  {
-    quote:
-      "Awesome A+++ Friendly Staff Good behaviour. They maintained Hygiene and Good environment.",
-    author: "Tarkeshwar Raj (Taru)",
+    author: "Tarkeshwar Raj",
     rating: 5,
   },
   {
