@@ -44,6 +44,7 @@ src/app/
   layout.tsx                  # fonts (Inter / Anton / JetBrains Mono), metadata, <html class="dark">
   page.tsx                    # composes the landing sections + JSON-LD
   review/page.tsx             # /review — QR-code target for members; noindex, in sitemap
+  app/page.tsx                # /app — member-app download page (SMS invite target); UA-routed; indexable, in sitemap
   balance/page.tsx            # /balance?c=0004_k3x9q2mf — gym-card QR target (random card token); noindex, in sitemap
   globals.css                 # brand tokens + shadcn vars + Magic UI keyframes (Tailwind v4)
   icon.svg                    # favicon — the LOG monogram
@@ -70,7 +71,8 @@ src/lib/
   pricing.ts                  # the official rate card (memberships, fees, PT)
   reviews.ts                  # real testimonials, sample fallback, Google rating
   review-composer.ts          # phrase bank for the /review draft generator
-  balance.ts                  # typed fetch client for the public-balance API (the site's only network call)
+  balance.ts                  # typed fetch client for the public-balance API
+  app-links.ts                # server-only fetch of public_app_links (member-app download links) + UA platform check
 components.json               # shadcn config
 .env.example                  # NEXT_PUBLIC_BALANCE_API + NEXT_PUBLIC_ORG_SLUG (+ optional site URL)
 ```
@@ -154,6 +156,15 @@ Brand tokens live in `:root` in `globals.css` and are exposed to Tailwind via
   dependency for this. Phone-number lookup is deliberately absent (OTP later).
   The API only returns a masked name and only for a valid token, so the page is
   safe to leave public.
+- **/app** (`src/lib/app-links.ts` + `src/components/app-download.tsx`): the
+  member-app download page the gym's SMS invite links to. Server-side `fetch`
+  (60 s revalidate) of the Supabase RPC `public_app_links(p_org_slug)` with
+  `SUPABASE_ANON_KEY` (+ optional `SUPABASE_URL`, `APP_LINKS_ORG_SLUG`); links
+  are edited in the gym console, so a new APK needs no redeploy. iPhone →
+  307 to the App Store; Android → APK button + 3 install steps; other → both +
+  QR of `siteConfig.appPageUrl`. A missing link or failed call shows "Ask at
+  reception" (+ phone) instead of a dead button. This and /balance are the
+  site's only network calls; still no Supabase client dependency.
 - **Social section** uses static profile screenshots in `public/images/social/`
   (not live embeds, which get rate-limited). Re-shoot them when follower counts
   go stale.

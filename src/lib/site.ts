@@ -72,6 +72,10 @@ export const siteConfig = {
     listingHref: "https://share.google/nLUzzPjw5Pvg4buCA",
   },
 
+  // The member app's download page (the link in the gym's SMS invite). Fixed
+  // to the public domain so its QR works even from a preview deploy.
+  appPageUrl: "https://lordofgyms.com/app",
+
   // Social
   instagram: {
     username: "logfitnesshtd",
