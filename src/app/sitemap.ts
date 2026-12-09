@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // /balance and /review are noindex — keep them out of the sitemap so the
     // two signals don't contradict each other.
     {
+      url: `${siteConfig.url}/app`,
+      lastModified: new Date("2026-12-09"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${siteConfig.url}/privacy`,
       lastModified: new Date("2026-11-09"),
       changeFrequency: "yearly",
