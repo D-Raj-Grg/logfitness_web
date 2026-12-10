@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 const EFFECTIVE = "2026-11-09";
+const UPDATED = "2026-12-11";
 
 export default function PrivacyPage() {
   return (
@@ -32,7 +33,7 @@ export default function PrivacyPage() {
             what is needed to run your membership, and we never sell it.
           </p>
           <p className="mt-3 text-sm">
-            Effective {EFFECTIVE} · Last updated {EFFECTIVE}
+            Effective {EFFECTIVE} · Last updated {UPDATED}
           </p>
         </>
       }
@@ -61,9 +62,16 @@ export default function PrivacyPage() {
             version and you allow them.
           </li>
           <li>
-            <strong>Camera:</strong> used only on your phone to scan the QR
-            code at the gym door. Camera images are never stored or uploaded.
-            The app sends only the text of the scanned code.
+            <strong>Profile photo</strong> (optional): a photo you choose or
+            take in the app. It is uploaded, shown on your profile and seen by
+            the gym&apos;s staff. Location data is removed before it is sent.
+            You can replace it at any time, or ask the gym to remove it.
+          </li>
+          <li>
+            <strong>Camera:</strong> used to scan the QR code at the gym door
+            and, if you choose, to take your profile photo. Door scans are
+            never stored or uploaded; the app sends only the text of the
+            scanned code.
           </li>
         </ul>
       </LegalSection>
